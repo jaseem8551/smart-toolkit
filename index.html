@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Toolkit - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#182238}
+header{background:#172554;color:white;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{color:#cbd5e1}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:15px;margin-bottom:18px;box-shadow:0 3px 15px #0000000d}
+textarea{width:100%;height:150px;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;resize:vertical}
+.stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:15px 0;color:#475569}
+.buttons{display:flex;flex-wrap:wrap;gap:10px}
+button{border:0;background:#2563eb;color:white;padding:12px 15px;border-radius:8px;font-size:14px;cursor:pointer}
+button:hover{background:#1d4ed8}
+.secondary{background:#475569}
+h2{font-size:21px}
+#message{color:#15803d;margin-top:12px}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ Smart Toolkit</h1>
+<p>Free Online Tools for Everyone</p>
+</header>
+<main>
+<div class="card">
+<h2>Text Tools</h2>
+<textarea id="input" placeholder="Type or paste your text here..." oninput="count()"></textarea>
+<div class="stats">
+<span>Words: <b id="words">0</b></span>
+<span>Characters: <b id="chars">0</b></span>
+<span>Lines: <b id="lines">0</b></span>
+</div>
+<div class="buttons">
+<button onclick="convert('upper')">UPPERCASE</button>
+<button onclick="convert('lower')">lowercase</button>
+<button onclick="convert('title')">Title Case</button>
+<button onclick="clean()">Remove Extra Spaces</button>
+<button onclick="reverseText()">Reverse Text</button>
+<button onclick="copyText()">Copy Text</button>
+<button class="secondary" onclick="clearText()">Clear</button>
+</div>
+<p id="message"></p>
+</div>
+<div class="card">
+<h2>About Smart Toolkit</h2>
+<p>Smart Toolkit is a free collection of simple online tools designed to make everyday digital tasks easier.</p>
+<p>Use these tools directly in your browser. No registration required.</p>
+</div>
+</main>
+<footer>© 2026 Smart Toolkit | Free Online Tools</footer>
+<script>
+const input=document.getElementById('input');
+function count(){
+let t=input.value;
+document.getElementById('words').textContent=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById('chars').textContent=t.length;
+document.getElementById('lines').textContent=t?t.split('\n').length:0;
+}
+function convert(type){
+let t=input.value;
+if(type==='upper')input.value=t.toUpperCase();
+if(type==='lower')input.value=t.toLowerCase();
+if(type==='title')input.value=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+count();
+}
+function clean(){
+input.value=input.value.replace(/\s+/g,' ').trim();
+count();
+}
+function reverseText(){
+input.value=Array.from(input.value).reverse().join('');
+count();
+}
+async function copyText(){
+try{
+await navigator.clipboard.writeText(input.value);
+document.getElementById('message').textContent='Text copied successfully!';
+}catch(e){
+input.select();
+document.execCommand('copy');
+document.getElementById('message').textContent='Copy attempted.';
+}
+}
+function clearText(){
+input.value='';
+document.getElementById('message').textContent='';
+count();
+}
+count();
+</script>
+</body>
+</html>
